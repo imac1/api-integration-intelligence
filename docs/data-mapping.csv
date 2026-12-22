@@ -1,0 +1,9 @@
+id,requirement,internal_field,internal_type,stripe_field,stripe_type,transformation,validation,risk,test
+DM-01,BR-02,order_total,decimal,amount,integer,Multiply by currency-specific factor,Reject non-exact minor units,High,UT-01
+DM-02,BR-02,currency,uppercase string,currency,lowercase string,Lowercase,USD EUR RON JPY only,Medium,UT-01
+DM-03,BR-02,order_reference,string,metadata[order_ref],string,Pass synthetic ID,No personal data,Medium,TC-01
+DM-04,BR-02,refund_total,decimal,amount,integer,Convert minor units,Not over payment remaining balance,High,TC-06
+DM-05,BR-02,refund_reason,string,reason,enum,Map approved enum; preserve full reason locally,No silent truncation,High,TC-07
+DM-06,BR-05,created_at,ISO8601 UTC,created,Unix seconds,Convert via UTC timestamp,Future integration scope,Medium,MAN-04
+DM-07,BR-06,payment_state,enum,status,enum,Map terminal/nonterminal explicitly,Do not mark paid on processing,High,MAN-01
+DM-08,BR-06,event_identifier,string,id,string,Unique persistence key,Reject reprocessing duplicate,High,MAN-02

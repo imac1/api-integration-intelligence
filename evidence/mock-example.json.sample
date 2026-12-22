@@ -1,0 +1,199 @@
+{
+  "run_id": "612361cd4bee4e81966e1398f79fb0d8",
+  "mode": "mock",
+  "requested_api_version": "2026-12-16.endive",
+  "results": [
+    {
+      "case": "TC-01",
+      "outcome": "PASS",
+      "method": "POST",
+      "path": "/v1/payment_intents",
+      "request_fields": {
+        "amount": 2000,
+        "currency": "usd",
+        "payment_method": "pm_card_visa",
+        "payment_method_types[]": "card",
+        "confirm": "true",
+        "metadata[order_ref]": "demo-612361cd4bee4e81966e1398f79fb0d8"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "response": {
+        "id": "pi_mock_e5cd99a514024c139a019134bfd9554b",
+        "status": "succeeded",
+        "amount": 2000,
+        "livemode": false,
+        "error": {}
+      },
+      "request_id": "mock-a0966323",
+      "api_version": "2026-12-16.endive",
+      "elapsed_ms": 1.17
+    },
+    {
+      "case": "TC-02",
+      "outcome": "PASS",
+      "method": "POST",
+      "path": "/v1/payment_intents",
+      "request_fields": {
+        "amount": 2000,
+        "currency": "usd",
+        "payment_method": "pm_card_visa",
+        "payment_method_types[]": "card",
+        "confirm": "true",
+        "metadata[order_ref]": "demo-612361cd4bee4e81966e1398f79fb0d8"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "response": {
+        "id": "pi_mock_e5cd99a514024c139a019134bfd9554b",
+        "status": "succeeded",
+        "amount": 2000,
+        "livemode": false,
+        "error": {}
+      },
+      "request_id": "mock-59a69a1e",
+      "api_version": "2026-12-16.endive",
+      "elapsed_ms": 0.3
+    },
+    {
+      "case": "TC-03",
+      "outcome": "PASS",
+      "method": "POST",
+      "path": "/v1/payment_intents",
+      "request_fields": {
+        "amount": 2100,
+        "currency": "usd",
+        "payment_method": "pm_card_visa",
+        "payment_method_types[]": "card",
+        "confirm": "true",
+        "metadata[order_ref]": "demo-612361cd4bee4e81966e1398f79fb0d8"
+      },
+      "expected_status": 400,
+      "actual_status": 400,
+      "response": {
+        "error": {
+          "type": "idempotency_error"
+        }
+      },
+      "request_id": "mock-1f3d2b19",
+      "api_version": "2026-12-16.endive",
+      "elapsed_ms": 0.37
+    },
+    {
+      "case": "TC-06",
+      "outcome": "PASS",
+      "method": "POST",
+      "path": "/v1/refunds",
+      "request_fields": {
+        "payment_intent": "pi_mock_e5cd99a514024c139a019134bfd9554b",
+        "amount": 500,
+        "reason": "requested_by_customer"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "response": {
+        "id": "re_mock_df5482c8adc64af3b37e018440f22796",
+        "status": "succeeded",
+        "amount": 500,
+        "livemode": false,
+        "error": {}
+      },
+      "request_id": "mock-f2dab3a2",
+      "api_version": "2026-12-16.endive",
+      "elapsed_ms": 0.18
+    },
+    {
+      "case": "TC-07",
+      "outcome": "PASS",
+      "method": "POST",
+      "path": "/v1/refunds",
+      "request_fields": {
+        "payment_intent": "pi_mock_e5cd99a514024c139a019134bfd9554b",
+        "amount": 500,
+        "reason": "damaged item"
+      },
+      "expected_status": 400,
+      "actual_status": 400,
+      "response": {
+        "error": {
+          "type": "invalid_request_error"
+        }
+      },
+      "request_id": "mock-6a545447",
+      "api_version": "2026-12-16.endive",
+      "elapsed_ms": 0.2
+    },
+    {
+      "case": "TC-04",
+      "outcome": "PASS",
+      "method": "POST",
+      "path": "/v1/payment_intents",
+      "request_fields": {
+        "currency": "usd",
+        "payment_method": "pm_card_visa",
+        "payment_method_types[]": "card",
+        "confirm": "true",
+        "metadata[order_ref]": "demo-612361cd4bee4e81966e1398f79fb0d8"
+      },
+      "expected_status": 400,
+      "actual_status": 400,
+      "response": {
+        "error": {
+          "type": "invalid_request_error"
+        }
+      },
+      "request_id": "mock-547b3f63",
+      "api_version": "2026-12-16.endive",
+      "elapsed_ms": 0.18
+    },
+    {
+      "case": "TC-05",
+      "outcome": "PASS",
+      "method": "POST",
+      "path": "/v1/payment_intents",
+      "request_fields": {
+        "amount": 2000,
+        "currency": "usd",
+        "payment_method": "pm_card_visa_chargeDeclined",
+        "payment_method_types[]": "card",
+        "confirm": "true",
+        "metadata[order_ref]": "demo-612361cd4bee4e81966e1398f79fb0d8"
+      },
+      "expected_status": 402,
+      "actual_status": 402,
+      "response": {
+        "error": {
+          "code": "card_declined"
+        }
+      },
+      "request_id": "mock-1652f845",
+      "api_version": "2026-12-16.endive",
+      "elapsed_ms": 0.18
+    },
+    {
+      "case": "TC-08",
+      "outcome": "PASS",
+      "method": "POST",
+      "path": "/v1/payment_intents",
+      "request_fields": {
+        "amount": 2000,
+        "currency": "usd",
+        "payment_method": "pm_card_visa",
+        "payment_method_types[]": "card",
+        "confirm": "true",
+        "metadata[order_ref]": "demo-612361cd4bee4e81966e1398f79fb0d8"
+      },
+      "expected_status": 401,
+      "actual_status": 401,
+      "response": {
+        "error": {
+          "type": "invalid_request_error"
+        }
+      },
+      "request_id": "mock-5bd6654b",
+      "api_version": "2026-12-16.endive",
+      "elapsed_ms": 0.22
+    }
+  ],
+  "created_at": "2026-12-22T09:58:45.819831+00:00"
+}

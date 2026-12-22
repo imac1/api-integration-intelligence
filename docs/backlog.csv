@@ -1,0 +1,17 @@
+id,parent,type,title,priority,points,status,requirement,acceptance_criteria,tests,dependencies
+EP-01,,Epic,Assess contract and mappings,P0,,In progress,BR-01;BR-02,Inventory and field mapping complete,, 
+US-01,EP-01,Story,As an analyst I want to inventory an OpenAPI contract,P0,3,Implemented,FR-01,Given OpenAPI 3 JSON when submitted then operations returned; invalid input 422,UT-03,
+US-02,EP-01,Story,As an analyst I want exact minor unit conversion,P0,2,Implemented,FR-02,USD 20 becomes 2000; JPY 20 becomes 20; fractions rejected,UT-01,
+US-03,EP-01,Story,As operations I want full refund reason preserved,P1,3,Backlog,FR-08,Full note stays internal and approved enum sent; invalid mapping rejected,MAN-05,US-02
+EP-02,,Epic,Execute evidence-driven tests,P0,,In progress,BR-03;BR-06,Mock suite and sandbox validation complete,,
+US-04,EP-02,Story,As QA I want repeatable happy and failure cases,P0,5,Implemented,FR-03,Eight mock checks produce explicit outcomes and safe summaries,TC-01;TC-02;TC-03;TC-04;TC-05;TC-06;TC-07;TC-08,
+US-05,EP-02,Story,As QA I want actual Stripe sandbox observations,P0,3,Ready for sandbox,FR-03,Explicit test-only run produces request IDs and statuses; no live key accepted,TC-01;TC-02;TC-03;TC-04;TC-05;TC-06;TC-07;TC-08;UT-05,US-04
+US-06,EP-02,Story,As security I want signed and deduplicated webhooks,P0,5,Backlog,FR-07,Bad signature rejected; duplicate event processed once; stale event cannot regress state,MAN-01;MAN-02;MAN-03,US-05
+EP-03,,Epic,Assess limits and change,P1,,In progress,BR-04;BR-05,Capacity and change risks documented,,
+US-07,EP-03,Story,As an architect I want capacity arithmetic,P1,2,Implemented,FR-04,30000 records at page 100 and 5 req/s yield 300 calls and 60 seconds ideal,UT-02,
+US-08,EP-03,Story,As an architect I want version diff checks,P1,5,Backlog,FR-09,Removed endpoint or breaking schema change produces finding,MAN-06,US-01
+US-09,EP-03,Story,As operations I want pagination proof,P1,3,Backlog,BR-04,Cursor advances until has_more false and no duplicates; checkpoint recoverable,MAN-04,US-05;US-07
+EP-04,,Epic,Present and preserve findings,P0,,In progress,BR-01;BR-05,Run evidence and traceability visible,,
+US-10,EP-04,Story,As an analyst I want persistent run reports,P0,3,Implemented,FR-05,Run stored with UTC timestamp and mode; valid report returned; unknown id 404,UT-04,US-04
+US-11,EP-04,Story,As a reviewer I want a local dashboard and gap register,P1,3,Implemented,FR-06,Show outcomes source mode and findings; mock only from browser,UT-04;UT-06,US-10
+US-12,EP-04,Story,As a maintainer I want reproducible CI,P1,2,Implemented,NFR-03,Dependency install and offline test command defined in GitHub Actions,UT-07,US-04

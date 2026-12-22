@@ -1,0 +1,22 @@
+id,requirement,precondition,action,expected,execution
+TC-01,FR-03,Test credential or mock,Create and confirm USD 2000 test payment,HTTP 200 succeeded amount 2000 livemode false,Automated mock / sandbox pending
+TC-02,FR-03,TC-01 passed,Repeat identical payload and key,HTTP 200 same id,Automated mock / sandbox pending
+TC-03,FR-03,TC-01 passed,Reuse key with amount 2100,HTTP 400 idempotency_error,Automated mock / sandbox pending
+TC-04,FR-03,Test credential or mock,Omit amount,HTTP 400,Automated mock / sandbox pending
+TC-05,FR-03,Test credential or mock,Confirm declined test method,HTTP 402 card_declined,Automated mock / sandbox pending
+TC-06,FR-03,TC-01 passed,Refund 500 minor units,HTTP 200 amount 500 succeeded livemode false,Automated mock / sandbox pending
+TC-07,FR-03,TC-01 passed,Submit free-text reason,HTTP 400,Automated mock / sandbox pending
+TC-08,FR-03,Fixed sandbox lab,Use intentionally invalid auth,HTTP 401,Automated mock / sandbox pending
+UT-01,FR-02,None,Check USD JPY and invalid representations,Exact conversion or validation error,Automated local
+UT-02,FR-04,None,Calculate 30000 records at 100 and 5 req/s,300 calls 60 ideal seconds,Automated local
+UT-03,FR-01,Sample contract,Inventory and reject invalid contract,3 operations; error on invalid,Automated local
+UT-04,FR-05,Temporary evidence database,Execute mock and fetch report,Stored mode and outcomes; 404 unknown,Automated local
+UT-05,NFR-01,None,Set a fake live key and request sandbox mode,Reject before HTTP,Automated local
+UT-06,FR-06,None,Open dashboard and findings endpoint,HTML and seven findings; mock provenance,Automated local
+UT-07,NFR-03,Dependencies installed,Run unittest discovery,All tests pass,CI configured
+MAN-01,FR-07,Stripe CLI and future webhook receiver,Deliver valid and invalid signatures,Valid accepted invalid rejected,Planned
+MAN-02,FR-07,Future webhook inbox,Replay event ID,One side effect,Planned
+MAN-03,FR-07,Future webhook inbox,Send stale event after newer state,Paid state does not regress,Planned
+MAN-04,BR-04,Test-only balance data,Walk two or more pages and convert created timestamps,Cursors advance and UTC timestamps match,Planned
+MAN-05,FR-08,Future note storage,Save long reason and enum,Full reason preserved; mapped enum accepted,Planned
+MAN-06,FR-09,Two versions of contract,Remove operation and change field type,Breaking changes reported,Planned
